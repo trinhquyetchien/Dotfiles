@@ -23,6 +23,7 @@ This extension is also packaged by the community for many popular Linux distros
 * **Auto-clear history** — Schedule automatic clipboard cleanup at regular intervals or at boot time
 * **Private mode** — Temporarily pause clipboard history when working with sensitive data
 * **Exclude apps** — Prevent clipboard tracking when specific applications are in focus (e.g., password managers)
+* **Import/export history** — Back up and restore clipboard history, including cached images
 * **Highly configurable** — Many more settings to control UI & behavior
 
 ### In-Menu Keyboard Controls

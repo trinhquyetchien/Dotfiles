@@ -398,15 +398,8 @@ class MarkdownTrayApp:
             is_today = False
             repeat_days = ev.get("repeatDays", [])
             if repeat_days:
-                try:
-                    anchor_date = datetime.datetime.strptime(ev_date, "%Y-%m-%d").date()
-                    if now.date() >= anchor_date and js_weekday in repeat_days:
-                        if current_date_str not in ev.get("exceptionDates", []):
-                            until_date = ev.get("untilDate")
-                            if not until_date or current_date_str < until_date:
-                                is_today = True
-                except ValueError:
-                    pass
+                if self.is_recurring_occurrence_allowed(ev, current_date_str):
+                    is_today = js_weekday in repeat_days
             else:
                 if ev_date == current_date_str:
                     is_today = True
@@ -423,6 +416,23 @@ class MarkdownTrayApp:
             self.notified_events.clear()
             
         return True
+
+    @staticmethod
+    def is_recurring_occurrence_allowed(ev, date_str):
+        """Return whether a recurring event may occur on date_str.
+
+        ``untilDate`` is an exclusive boundary: the event does not occur on
+        that date or any date after it.
+        """
+        ev_start = ev.get("start", "")
+        anchor_date = ev_start[:10]
+        if not anchor_date or date_str < anchor_date:
+            return False
+        if date_str in ev.get("exceptionDates", []):
+            return False
+
+        until_date = ev.get("untilDate")
+        return not until_date or date_str < until_date
 
     def trigger_alarm(self, ev):
         title = ev.get("title", "Task Reminder")
